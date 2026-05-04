@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Admin | VAHIDA_portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030409'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%23ff2bd6'%3EVK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="admin-orbit" aria-hidden="true"></div>
+
+  <main class="admin-shell">
+    <section id="login-panel" class="admin-card">
+      <div class="admin-heading">
+        <p class="eyebrow">Protected editor</p>
+        <h1>Portfolio Admin</h1>
+      </div>
+      <form id="login-form" class="admin-form">
+        <label>
+          Username
+          <input id="username" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input id="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="neon-button cyan" type="submit">Login</button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <p class="admin-hint">Default login: admin / vahida123</p>
+    </section>
+
+    <section id="editor-panel" class="admin-dashboard hidden" aria-live="polite">
+      <div class="admin-topbar">
+        <div>
+          <p class="eyebrow">Edit complete portfolio</p>
+          <h1>VAHIDA_portfolio</h1>
+        </div>
+        <div class="admin-actions">
+          <a class="ghost-link" href="index.html">View site</a>
+          <button id="logout-button" class="neon-button pink" type="button">Logout</button>
+        </div>
+      </div>
+
+      <form id="content-form" class="editor-grid" novalidate>
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>First Page Links</h2>
+          </div>
+          <div class="field-grid">
+            <label>
+              Name
+              <input id="profile-name-input" type="text" />
+            </label>
+            <label>
+              Email
+              <input id="profile-email-input" type="email" />
+            </label>
+            <label>
+              LinkedIn URL
+              <input id="profile-linkedin-input" type="text" />
+            </label>
+            <label>
+              GitHub URL
+              <input id="profile-github-input" type="text" />
+            </label>
+          </div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>About</h2>
+            <button class="small-button" type="button" data-reset="about">Reset</button>
+          </div>
+          <label>
+            About section
+            <textarea id="about-input" rows="8"></textarea>
+          </label>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Education</h2>
+            <button class="small-button" type="button" data-add="education">Add</button>
+          </div>
+          <div id="education-editor" class="repeat-editor"></div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Projects</h2>
+            <button class="small-button" type="button" data-add="projects">Add</button>
+          </div>
+          <div id="projects-editor" class="repeat-editor"></div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Internship</h2>
+            <button class="small-button" type="button" data-add="internships">Add</button>
+          </div>
+          <div id="internships-editor" class="repeat-editor"></div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Certifications</h2>
+            <button class="small-button" type="button" data-add="certifications">Add</button>
+          </div>
+          <div id="certifications-editor" class="repeat-editor"></div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Skills</h2>
+            <button class="small-button" type="button" data-add="skills">Add</button>
+          </div>
+          <div id="skills-editor" class="repeat-editor"></div>
+        </section>
+
+        <section class="editor-card">
+          <div class="editor-card-head">
+            <h2>Contact Text</h2>
+          </div>
+          <label>
+            Contact section line
+            <textarea id="contact-text-input" rows="4"></textarea>
+          </label>
+        </section>
+
+        <div class="save-bar">
+          <p id="save-status">Changes are stored locally in this browser.</p>
+          <div>
+            <button id="reset-all" class="ghost-button" type="button">Reset All</button>
+            <button id="save-button" class="neon-button cyan" type="submit">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

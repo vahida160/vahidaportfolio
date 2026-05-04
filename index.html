@@ -1,0 +1,109 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vahida K personal portfolio - AI & Data Science, Python, MERN Stack, full-stack development." />
+  <title>VAHIDA_portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030409'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%2300f5ff'%3EVK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loader" aria-label="Loading portfolio">
+    <div class="loader-core"></div>
+    <p>Loading portfolio</p>
+  </div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="VAHIDA_portfolio home">VK</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#internship">Internship</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero hero-minimal section-shell">
+      <div class="hero-content reveal">
+        <h1 data-profile="name">VAHIDA K</h1>
+        <div class="hero-actions">
+          <a class="neon-button cyan" data-profile="email" href="mailto:vahidaaaa@gmail.com">Email</a>
+          <a class="neon-button pink" data-profile="linkedin" href="https://www.linkedin.com/in/vahida-k-7a30053b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="neon-button cyan" data-profile="github" href="https://github.com/vahida160" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="content-section reveal">
+      <div class="section-heading">
+        <span>01</span>
+        <h2>About Me</h2>
+      </div>
+      <p id="about-text" class="lead-text"></p>
+      <div id="education-list" class="mini-grid"></div>
+    </section>
+
+    <section id="projects" class="content-section reveal">
+      <div class="section-heading">
+        <span>02</span>
+        <h2>Projects</h2>
+      </div>
+      <div id="projects-list" class="card-grid"></div>
+    </section>
+
+    <section id="internship" class="content-section reveal">
+      <div class="section-heading">
+        <span>03</span>
+        <h2>Internship</h2>
+      </div>
+      <div id="internship-list" class="internship-grid"></div>
+    </section>
+
+    <section id="certifications" class="content-section reveal">
+      <div class="section-heading">
+        <span>04</span>
+        <h2>Certifications</h2>
+      </div>
+      <div id="certifications-list" class="cert-grid"></div>
+    </section>
+
+    <section id="skills" class="content-section reveal">
+      <div class="section-heading">
+        <span>05</span>
+        <h2>Skills</h2>
+      </div>
+      <div id="skills-list" class="skill-cloud"></div>
+    </section>
+
+    <section id="contact" class="content-section contact-section reveal">
+      <div class="section-heading">
+        <span>06</span>
+        <h2>Contact</h2>
+      </div>
+      <p id="contact-text" class="lead-text"></p>
+      <div class="hero-actions">
+        <a class="neon-button cyan" data-profile="email" href="mailto:vahidaaaa@gmail.com">Email</a>
+        <a class="neon-button pink" data-profile="linkedin" href="https://www.linkedin.com/in/vahida-k-7a30053b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="neon-button cyan" data-profile="github" href="https://github.com/vahida160" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-profile="name">Vahida K</span>. Designed for static deployment.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

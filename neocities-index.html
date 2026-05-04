@@ -1,0 +1,147 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAHIDA_portfolio</title>
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:#f5fbff;background:radial-gradient(circle at 20% 10%,rgba(0,245,255,.12),transparent 28rem),radial-gradient(circle at 80% 20%,rgba(255,43,214,.12),transparent 26rem),linear-gradient(135deg,#030409,#060816 55%,#0a0613);font-family:Inter,Arial,sans-serif}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,245,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.045) 1px,transparent 1px);background-size:72px 72px;z-index:-2}
+    a{color:inherit;text-decoration:none}
+    #three-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
+    .noise-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+    .cursor-glow{position:fixed;width:18rem;height:18rem;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,245,255,.16),rgba(255,43,214,.08) 45%,transparent 70%);filter:blur(10px);z-index:20;opacity:0;transition:opacity .2s ease}
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,4rem);background:linear-gradient(to bottom,rgba(3,4,9,.86),rgba(3,4,9,.25));backdrop-filter:blur(16px)}
+    .brand{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid rgba(0,245,255,.28);border-radius:8px;color:#00f5ff;font-weight:800;box-shadow:0 0 26px rgba(0,245,255,.3)}
+    .nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:clamp(.7rem,2vw,1.45rem);color:#a9b9c9;font-size:.92rem}
+    .nav-links a:hover{color:#fff;text-shadow:0 0 16px #00f5ff}
+    .section-shell,.content-section{width:min(1120px,calc(100% - 2rem));margin:0 auto}
+    .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:7rem 0 5rem}
+    h1{margin:0;font-size:clamp(3.7rem,13vw,9.4rem);line-height:.86;font-family:"Space Grotesk",Arial,sans-serif;text-shadow:0 0 18px rgba(0,245,255,.66),0 0 42px rgba(255,43,214,.4)}
+    .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+    .neon-button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.85rem 1.25rem;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06);font-weight:800;transition:.18s ease}
+    .neon-button:hover{transform:translateY(-2px);border-color:#00f5ff;box-shadow:0 0 26px rgba(0,245,255,.34)}
+    .pink:hover{border-color:#ff2bd6;box-shadow:0 0 26px rgba(255,43,214,.34)}
+    .content-section{padding:clamp(4rem,9vw,7rem) 0}
+    .section-heading{display:flex;align-items:end;gap:1rem;margin-bottom:2rem}
+    .section-heading span{color:#ff2bd6;font-weight:800;text-shadow:0 0 22px rgba(255,43,214,.45)}
+    h2{margin:0;font-size:clamp(2rem,5vw,3.6rem);font-family:"Space Grotesk",Arial,sans-serif}
+    .lead-text{max-width:860px;color:#c1d0dd;font-size:clamp(1.05rem,2.2vw,1.25rem);line-height:1.75}
+    .card-grid,.cert-grid,.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.5rem}
+    .internship-grid{display:grid;gap:1rem}
+    .project-card,.cert-card,.mini-card,.feature-strip,.skill-pill{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:8px;background:rgba(9,14,27,.72);backdrop-filter:blur(12px);transition:.18s ease}
+    .project-card,.cert-card,.mini-card,.feature-strip{padding:1.25rem;min-height:9.5rem}
+    .project-card:hover,.cert-card:hover,.mini-card:hover,.skill-pill:hover{transform:translateY(-4px);border-color:rgba(0,245,255,.52);box-shadow:0 0 26px rgba(0,245,255,.28)}
+    h3{margin:0;font-size:1.1rem}
+    .card-meta,.cert-meta,.project-card p,.mini-card p,.feature-strip p{color:#a9b9c9;line-height:1.65}
+    .project-stack,.feature-kicker{color:#00f5ff!important;font-size:.86rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .cert-card.is-important{border-color:rgba(255,43,214,.62);box-shadow:0 0 26px rgba(255,43,214,.26)}
+    .cert-card.is-important:after{content:"Highlighted";position:absolute;right:1rem;bottom:1rem;color:#ff2bd6;font-size:.72rem;font-weight:800;text-transform:uppercase}
+    .skill-cloud{display:flex;flex-wrap:wrap;gap:.9rem}
+    .skill-pill{padding:.85rem 1rem;font-weight:800}
+    .site-footer{width:min(1120px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 3rem;color:#a9b9c9;border-top:1px solid rgba(255,255,255,.1)}
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    @media(max-width:860px){.site-header{align-items:flex-start}.card-grid,.cert-grid,.mini-grid{grid-template-columns:1fr}.hero{min-height:auto;padding-top:8rem}.nav-links{font-size:.82rem}}
+    @media(max-width:560px){.site-header{position:absolute}.hero-actions{width:100%}.neon-button{width:100%}h1{font-size:clamp(3.5rem,20vw,5.8rem)}}
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home">VK</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#internship">Internship</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-shell">
+      <div class="reveal">
+        <h1>VAHIDA K</h1>
+        <div class="hero-actions">
+          <a class="neon-button" href="mailto:vahidaaaa@gmail.com">Email</a>
+          <a class="neon-button pink" href="https://www.linkedin.com/in/vahida-k-7a30053b2/" target="_blank">LinkedIn</a>
+          <a class="neon-button" href="https://github.com/vahida160" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="content-section reveal">
+      <div class="section-heading"><span>01</span><h2>About Me</h2></div>
+      <p class="lead-text">Motivated and proactive B.Tech student specializing in Artificial Intelligence and Data Science, with strong expertise in Python and full-stack development. Passionate about building AI-driven solutions that solve real-world problems. Experienced in developing scalable applications, implementing machine learning concepts, and working on data-driven systems. Strong analytical thinking, communication skills, and a collaborative mindset.</p>
+      <div class="mini-grid">
+        <article class="mini-card"><p class="card-meta">2023 - 2027</p><h3>B.Tech - Artificial Intelligence & Data Science</h3><p>Aditya College of Engineering</p></article>
+        <article class="mini-card"><p class="card-meta">2020 - 2022</p><h3>Intermediate</h3><p>Sri Chaitanya Junior College</p></article>
+      </div>
+    </section>
+
+    <section id="projects" class="content-section reveal">
+      <div class="section-heading"><span>02</span><h2>Projects</h2></div>
+      <div class="card-grid">
+        <article class="project-card"><p class="card-meta">Full Stack Developer</p><h3>Ajrasakha Reviewer System</h3><p class="project-stack">MERN Stack, InversifyJS, TanStack Query</p><p>Engineered a full-stack review platform to validate AI-generated agricultural content and improve data reliability with multi-phase reviews, points, and reputation features.</p></article>
+        <article class="project-card"><p class="card-meta">Full Stack Developer</p><h3>ViBe LMS</h3><p class="project-stack">React, TypeScript, Node.js, MongoDB, AI Proctoring</p><p>Developed an AI-proctored video-based LMS with course management, assessments, progress tracking, facial recognition, and behavior analysis.</p></article>
+        <article class="project-card"><p class="card-meta">Full Stack Developer</p><h3>Student Management System</h3><p class="project-stack">React, Node.js, Express, PostgreSQL, JWT</p><p>Built an academic management system covering students, courses, attendance, grading, documents, protected routes, APIs, and CRUD workflows.</p></article>
+        <article class="project-card"><p class="card-meta">AI Project Developer</p><h3>Smart Hiring System</h3><p class="project-stack">Resume Screening, Matching Algorithms</p><p>Created an AI-based platform for resume screening, job matching, automated interview invitations, and feedback suggestions.</p></article>
+        <article class="project-card"><p class="card-meta">Data Analytics Project</p><h3>Student Performance Analysis</h3><p class="project-stack">Big Data, Analytics, Prediction</p><p>Analyzed academic datasets to identify performance patterns and predict student outcomes using data analytics techniques.</p></article>
+      </div>
+    </section>
+
+    <section id="internship" class="content-section reveal">
+      <div class="section-heading"><span>03</span><h2>Internship</h2></div>
+      <div class="internship-grid">
+        <article class="feature-strip"><p class="feature-kicker">MERN Stack Intern</p><h3>IIT Ropar</h3><p>Worked on full-stack development using JavaScript, TypeScript, Express.js, MongoDB, React, and Node.js. Gained practical experience building modern web modules, APIs, and production-aware application workflows.</p></article>
+      </div>
+    </section>
+
+    <section id="certifications" class="content-section reveal">
+      <div class="section-heading"><span>04</span><h2>Certifications</h2></div>
+      <div class="cert-grid">
+        <article class="cert-card is-important"><p class="cert-meta">IIT Ropar</p><h3>IIT Ropar Internship</h3></article>
+        <article class="cert-card"><p class="cert-meta">Infosys Springboard</p><h3>Infosys Springboard</h3></article>
+        <article class="cert-card"><p class="cert-meta">Edunet Foundation</p><h3>Python Programming</h3></article>
+        <article class="cert-card"><p class="cert-meta">EAP</p><h3>Entrepreneurial Awareness Programme</h3></article>
+        <article class="cert-card"><p class="cert-meta">AWS</p><h3>AWS Cloud Computing</h3></article>
+        <article class="cert-card"><p class="cert-meta">IBM</p><h3>Foundation Cybersecurity</h3></article>
+        <article class="cert-card"><p class="cert-meta">AWS</p><h3>Foundation of Machine Learning</h3></article>
+      </div>
+    </section>
+
+    <section id="skills" class="content-section reveal">
+      <div class="section-heading"><span>05</span><h2>Skills</h2></div>
+      <div class="skill-cloud">
+        <span class="skill-pill">Python</span><span class="skill-pill">MERN Stack</span><span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">Express.js</span><span class="skill-pill">MongoDB</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">Machine Learning Basics</span><span class="skill-pill">Problem Solving</span><span class="skill-pill">Analytical Thinking</span><span class="skill-pill">Communication</span>
+      </div>
+    </section>
+
+    <section id="contact" class="content-section reveal">
+      <div class="section-heading"><span>06</span><h2>Contact</h2></div>
+      <p class="lead-text">Open to AI, data science, full-stack development, internship, and collaborative project opportunities.</p>
+      <div class="hero-actions">
+        <a class="neon-button" href="mailto:vahidaaaa@gmail.com">Email</a>
+        <a class="neon-button pink" href="https://www.linkedin.com/in/vahida-k-7a30053b2/" target="_blank">LinkedIn</a>
+        <a class="neon-button" href="https://github.com/vahida160" target="_blank">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© 2026 Vahida K. Designed for static deployment.</p></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    document.querySelectorAll(".reveal").forEach(function(el){new IntersectionObserver(function(entries,obs){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}})},{threshold:.14}).observe(el)});
+    window.addEventListener("pointermove",function(e){var glow=document.querySelector(".cursor-glow");glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";glow.style.opacity="1"});
+    (function(){var canvas=document.getElementById("three-bg");if(!window.THREE||!canvas)return;var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x030409,.028);var camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,100);camera.position.set(0,.6,9);var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);var mouse=new THREE.Vector2(0,0);var group=new THREE.Group();scene.add(group);var count=900,positions=new Float32Array(count*3),colors=new Float32Array(count*3),base=[],a=new THREE.Color(0x00f5ff),b=new THREE.Color(0xff2bd6);for(var i=0;i<count;i++){var i3=i*3,x=(Math.random()-.5)*18,z=(Math.random()-.5)*14,y=Math.sin(x*.55)*.45+Math.cos(z*.5)*.35-1.3;positions[i3]=x;positions[i3+1]=y;positions[i3+2]=z;base.push({x:x,y:y,z:z,phase:Math.random()*Math.PI*2});var c=a.clone().lerp(b,Math.random());colors[i3]=c.r;colors[i3+1]=c.g;colors[i3+2]=c.b}var geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));geometry.setAttribute("color",new THREE.BufferAttribute(colors,3));var particles=new THREE.Points(geometry,new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));group.add(particles);addEventListener("pointermove",function(e){mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=(e.clientY/innerHeight-.5)*2});addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});var clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);var time=clock.getElapsedTime(),pa=geometry.getAttribute("position");for(var j=0;j<count;j++){var item=base[j],j3=j*3;pa.array[j3+1]=item.y+Math.sin(time*1.15+item.phase+item.x*.4)*.18;pa.array[j3]=item.x+mouse.x*.18*Math.sin(item.phase);pa.array[j3+2]=item.z+mouse.y*.14*Math.cos(item.phase)}pa.needsUpdate=true;group.rotation.y+=(mouse.x*.18-group.rotation.y)*.025;group.rotation.x+=(-mouse.y*.12-group.rotation.x)*.025;camera.position.x+=(mouse.x*.5-camera.position.x)*.028;camera.position.y+=(.6-mouse.y*.35-camera.position.y)*.028;camera.lookAt(0,0,0);renderer.render(scene,camera)}animate()})();
+  </script>
+</body>
+</html>
